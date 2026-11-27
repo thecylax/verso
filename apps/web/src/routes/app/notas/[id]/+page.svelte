@@ -9,6 +9,7 @@
 	import ModeToggle from '$lib/components/ModeToggle.svelte';
 	import Presentation from '$lib/components/Presentation.svelte';
 	import ReadingPane from '$lib/components/ReadingPane.svelte';
+	import TempoControl from '$lib/components/TempoControl.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import { session } from '$lib/session.svelte';
 	import { faArrowLeft, faPlay, faTrashCan } from '@fortawesome/free-solid-svg-icons';
@@ -169,22 +170,23 @@
 				<span class="text-sm text-slate-400 lg:hidden" aria-live="polite">{STATUS_TEXT[status]}</span>
 			</div>
 			<input
-				class="field min-w-0 flex-1 text-lg font-semibold"
+				class="field w-full min-w-0 flex-1 text-lg font-semibold"
 				type="text"
 				placeholder="Sem título"
 				aria-label="Título"
 				maxlength="160"
 				bind:value={title}
 			/>
-			<div class="flex flex-wrap items-center gap-2">
+			<div class="flex min-w-0 flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 				<span class={['hidden min-w-24 text-sm lg:inline', status === 'error' ? 'text-red-300' : 'text-slate-400']} aria-live="polite">
 					{STATUS_TEXT[status]}
 				</span>
-				<ModeToggle bind:mode />
-				<button class="btn btn-primary h-11 w-11 p-0 text-lg" type="button" onclick={present} aria-label="Apresentar" title="Apresentar">
+				<TempoControl bind:markdown={content} />
+				<div class="shrink-0"><ModeToggle bind:mode /></div>
+				<button class="btn btn-primary h-11 w-11 shrink-0 p-0 text-lg" type="button" onclick={present} aria-label="Apresentar" title="Apresentar">
 					<Icon icon={faPlay} />
 				</button>
-				<button class="btn btn-danger h-11 w-11 p-0 text-lg" type="button" onclick={remove} aria-label="Apagar" title="Apagar">
+				<button class="btn btn-danger h-11 w-11 shrink-0 p-0 text-lg" type="button" onclick={remove} aria-label="Apagar" title="Apagar">
 					<Icon icon={faTrashCan} />
 				</button>
 			</div>
