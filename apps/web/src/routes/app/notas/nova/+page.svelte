@@ -7,6 +7,7 @@
 	import MarkdownEditor from '$lib/components/MarkdownEditor.svelte';
 	import ModeToggle from '$lib/components/ModeToggle.svelte';
 	import ReadingPane from '$lib/components/ReadingPane.svelte';
+	import TempoControl from '$lib/components/TempoControl.svelte';
 	import Icon from '$lib/components/Icon.svelte';
 	import { session } from '$lib/session.svelte';
 	import { faArrowLeft } from '@fortawesome/free-solid-svg-icons';
@@ -66,17 +67,18 @@
 			<span class="text-sm text-slate-400 lg:hidden">Rascunho</span>
 		</div>
 		<input
-			class="field min-w-0 flex-1 text-lg font-semibold"
+			class="field w-full min-w-0 flex-1 text-lg font-semibold"
 			type="text"
 			placeholder="Sem título"
 			aria-label="Título"
 			maxlength="160"
 			bind:value={title}
 		/>
-		<div class="flex flex-wrap items-center gap-2">
+		<div class="flex min-w-0 flex-nowrap items-center gap-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
 			<span class="hidden text-sm text-slate-400 lg:inline">Rascunho</span>
-			<ModeToggle bind:mode />
-			<button class="btn btn-primary" type="button" onclick={create} disabled={busy}>Criar nota</button>
+			<TempoControl bind:markdown={content} />
+			<div class="shrink-0"><ModeToggle bind:mode /></div>
+			<button class="btn btn-primary shrink-0" type="button" onclick={create} disabled={busy}>Criar nota</button>
 		</div>
 		{#if error}
 			<p class="rounded-lg bg-red-500/15 px-3 py-2 text-sm text-red-200" role="alert">{error}</p>
